@@ -1,4 +1,5 @@
 import pygame
+import random
 
 pygame.init()
 
@@ -12,6 +13,9 @@ rock_button = pygame.Rect(100,250,200,80)
 paper_button = pygame.Rect(350,250,200,80)
 scissors_button = pygame.Rect(600,250,200,80)
 
+player_choice=""
+computer_choice=""
+result = ""
 running = True
 
 while running:
@@ -21,13 +25,31 @@ while running:
                     running = False
         if event.type == pygame.MOUSEBUTTONDOWN:
             if rock_button.collidepoint(event.pos):
-               print("You selected ROCK")
+               player_choice = "Rock"
 
             elif paper_button.collidepoint(event.pos):
-                print("You selected PAPER")
+                player_choice = "Paper"   
 
             elif scissors_button.collidepoint(event.pos):
-                print("You selected SCISSORS")
+                player_choice = "Scissors"
+        else:
+            continue   
+        if player_choice !="":
+            computer_choice= random.choice(["Rock","Paper","Scissors"])
+        
+            if player_choice == computer_choice:
+                result="It's a Draw!"
+            elif player_choice == "Rock" and computer_choice == "Scissors":
+                result = "You Win!"
+
+            elif player_choice == "Paper" and computer_choice == "Rock":
+                result = "You Win!"
+
+            elif player_choice == "Scissors" and computer_choice == "Paper":
+                result = "You Win!"
+
+            else:
+                result = "Computer Wins!"
 
     screen.fill((30,30,50))
     title = font.render("ROCK PAPER SCISSORS",True,(225,255,255))
@@ -42,9 +64,21 @@ while running:
     paper_text = button_font.render("PAPER", True, (255, 255, 255))
     scissors_text = button_font.render("SCISSORS", True, (255, 255, 255))
 
+    choice_text = button_font.render(
+        "your choice:  "+ player_choice,True, (225,255,255)
+    )
+
+    computer_text = button_font.render(
+        "Computer:" + computer_choice,True,(255,255,255)
+    )
+    result_text = button_font.render(result,True,(225,225,0))
+
     screen.blit(rock_text,(155,275))
     screen.blit(paper_text, (395, 275))
     screen.blit(scissors_text, (620, 275))
+    screen.blit(choice_text,(300,400))
+    screen.blit(computer_text,(300,450))
+    screen.blit(result_text,(350,520))
 
     pygame.display.update()
 
