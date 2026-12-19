@@ -5,16 +5,46 @@ pygame.init()
 screen = pygame.display.set_mode((900,600))
 
 pygame.display.set_caption("Rock Paper Scissors")
+font = pygame.font.Font(None,60)
+button_font = pygame.font.Font(None,40)
+
+rock_button = pygame.Rect(100,250,200,80)
+paper_button = pygame.Rect(350,250,200,80)
+scissors_button = pygame.Rect(600,250,200,80)
 
 running = True
 
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
-            running = False
+               
+                    running = False
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            if rock_button.collidepoint(event.pos):
+               print("You selected ROCK")
+
+            elif paper_button.collidepoint(event.pos):
+                print("You selected PAPER")
+
+            elif scissors_button.collidepoint(event.pos):
+                print("You selected SCISSORS")
 
     screen.fill((30,30,50))
+    title = font.render("ROCK PAPER SCISSORS",True,(225,255,255))
+    screen.blit(title,(230,50))
    
+    pygame.draw.rect(screen,(100,80,200),rock_button,border_radius=12)
+    pygame.draw.rect(screen, (100, 80, 200), paper_button, border_radius=12)
+    pygame.draw.rect(screen, (100, 80, 200), scissors_button, border_radius=12)
+
+
+    rock_text = button_font.render("ROCK", True, (255, 255, 255))
+    paper_text = button_font.render("PAPER", True, (255, 255, 255))
+    scissors_text = button_font.render("SCISSORS", True, (255, 255, 255))
+
+    screen.blit(rock_text,(155,275))
+    screen.blit(paper_text, (395, 275))
+    screen.blit(scissors_text, (620, 275))
 
     pygame.display.update()
 
