@@ -12,6 +12,7 @@ button_font = pygame.font.Font(None,40)
 rock_button = pygame.Rect(100,250,200,80)
 paper_button = pygame.Rect(350,250,200,80)
 scissors_button = pygame.Rect(600,250,200,80)
+reset_button = pygame.Rect(640,540,200,60)
 
 player_choice=""
 computer_choice=""
@@ -26,7 +27,7 @@ while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
                
-                    running = False
+            running = False
         if event.type == pygame.MOUSEBUTTONDOWN:
             if rock_button.collidepoint(event.pos):
                player_choice = "Rock"
@@ -36,6 +37,15 @@ while running:
 
             elif scissors_button.collidepoint(event.pos):
                 player_choice = "Scissors"
+
+            elif reset_button.collidepoint(event.pos):
+                player_score=0
+                computer_score=0
+                draws=0
+                player_choice=""
+                computer_choice=""
+                result=""
+
         else:
             continue   
         if player_choice !="":
@@ -60,6 +70,8 @@ while running:
                 result = "Computer Wins!"
                 computer_score +=1
 
+            
+
     screen.fill((30,30,50))
     title = font.render("ROCK PAPER SCISSORS",True,(225,255,255))
     screen.blit(title,(230,50))
@@ -67,11 +79,13 @@ while running:
     pygame.draw.rect(screen,(100,80,200),rock_button,border_radius=12)
     pygame.draw.rect(screen, (100, 80, 200), paper_button, border_radius=12)
     pygame.draw.rect(screen, (100, 80, 200), scissors_button, border_radius=12)
+    pygame.draw.rect(screen,(100,70,70),reset_button,border_radius=12)
 
 
     rock_text = button_font.render("ROCK", True, (255, 255, 255))
     paper_text = button_font.render("PAPER", True, (255, 255, 255))
     scissors_text = button_font.render("SCISSORS", True, (255, 255, 255))
+    reset_text = button_font.render("RESET",True,(255,255,255))
 
     choice_text = button_font.render(
         "your choice:  "+ player_choice,True, (225,255,255)
@@ -94,6 +108,7 @@ while running:
     screen.blit(computer_text,(300,450))
     screen.blit(result_text,(350,520))
     screen.blit(score_text,(150,570))
+    screen.blit(reset_text,(685,555))
 
     pygame.display.update()
 
