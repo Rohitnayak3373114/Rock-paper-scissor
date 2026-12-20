@@ -16,6 +16,10 @@ scissors_button = pygame.Rect(600,250,200,80)
 player_choice=""
 computer_choice=""
 result = ""
+player_score=0
+computer_score=0
+draws = 0
+
 running = True
 
 while running:
@@ -39,17 +43,22 @@ while running:
         
             if player_choice == computer_choice:
                 result="It's a Draw!"
+                draws +=1
             elif player_choice == "Rock" and computer_choice == "Scissors":
                 result = "You Win!"
+                player_score +=1
 
             elif player_choice == "Paper" and computer_choice == "Rock":
                 result = "You Win!"
+                player_score +=1
 
             elif player_choice == "Scissors" and computer_choice == "Paper":
                 result = "You Win!"
+                player_score +=1
 
             else:
                 result = "Computer Wins!"
+                computer_score +=1
 
     screen.fill((30,30,50))
     title = font.render("ROCK PAPER SCISSORS",True,(225,255,255))
@@ -72,6 +81,11 @@ while running:
         "Computer:" + computer_choice,True,(255,255,255)
     )
     result_text = button_font.render(result,True,(225,225,0))
+    score_text = button_font.render(
+       f"Player:{player_score} Computer:{computer_score} Draws:{draws}",
+       True,
+       (225,255,255)
+    )
 
     screen.blit(rock_text,(155,275))
     screen.blit(paper_text, (395, 275))
@@ -79,6 +93,7 @@ while running:
     screen.blit(choice_text,(300,400))
     screen.blit(computer_text,(300,450))
     screen.blit(result_text,(350,520))
+    screen.blit(score_text,(150,570))
 
     pygame.display.update()
 
