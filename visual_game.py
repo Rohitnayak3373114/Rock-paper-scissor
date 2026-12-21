@@ -47,6 +47,8 @@ while running:
                 player_choice=""
                 computer_choice=""
                 result=""
+                game_status="Choose your move!"
+                continue
 
         else:
             continue   
