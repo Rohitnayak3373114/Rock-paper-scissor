@@ -20,6 +20,8 @@ result = ""
 player_score=0
 computer_score=0
 draws = 0
+round_number = 0
+game_status="Choose your move!"
 
 running = True
 
@@ -50,35 +52,58 @@ while running:
             continue   
         if player_choice !="":
             computer_choice= random.choice(["Rock","Paper","Scissors"])
+            round_number +=1
         
             if player_choice == computer_choice:
                 result="It's a Draw!"
                 draws +=1
+                game_status="Round completed!"
             elif player_choice == "Rock" and computer_choice == "Scissors":
                 result = "You Win!"
                 player_score +=1
+                game_status="Round completed!"
 
             elif player_choice == "Paper" and computer_choice == "Rock":
                 result = "You Win!"
                 player_score +=1
+                game_status="Round completed!"
 
             elif player_choice == "Scissors" and computer_choice == "Paper":
                 result = "You Win!"
                 player_score +=1
+                game_status="Round completed!"
 
             else:
                 result = "Computer Wins!"
                 computer_score +=1
+                game_status="Round completed!"
 
             
 
     screen.fill((30,30,50))
     title = font.render("ROCK PAPER SCISSORS",True,(225,255,255))
     screen.blit(title,(230,50))
+
+    mouse_pos= pygame.mouse.get_pos()
+    if rock_button.collidepoint(mouse_pos):
+        rock_color=(80,180,240)
+    else:
+        rock_color=(50,150,220)
+    if paper_button.collidepoint(mouse_pos):
+        paper_color=(80,220,150)
+    else:
+        paper_color=(50,180,120)
+    if scissors_button.collidepoint(mouse_pos):
+        scissors_color=(250,120,120)
+    else:
+        scissors_color=(220,80,80)
+    
+    
+
    
-    pygame.draw.rect(screen,(100,80,200),rock_button,border_radius=12)
-    pygame.draw.rect(screen, (100, 80, 200), paper_button, border_radius=12)
-    pygame.draw.rect(screen, (100, 80, 200), scissors_button, border_radius=12)
+    pygame.draw.rect(screen,rock_color,rock_button,border_radius=12)
+    pygame.draw.rect(screen, paper_color, paper_button, border_radius=12)
+    pygame.draw.rect(screen, scissors_color, scissors_button, border_radius=12)
     pygame.draw.rect(screen,(100,70,70),reset_button,border_radius=12)
 
 
@@ -86,6 +111,7 @@ while running:
     paper_text = button_font.render("PAPER", True, (255, 255, 255))
     scissors_text = button_font.render("SCISSORS", True, (255, 255, 255))
     reset_text = button_font.render("RESET",True,(255,255,255))
+
 
     choice_text = button_font.render(
         "your choice:  "+ player_choice,True, (225,255,255)
@@ -100,6 +126,12 @@ while running:
        True,
        (225,255,255)
     )
+    round_text=button_font.render(
+        "Round:"+ str(round_number),True,(255,255,255)
+    )
+    status_text=button_font.render(
+        game_status,True,(200,200,200)
+    )
 
     screen.blit(rock_text,(155,275))
     screen.blit(paper_text, (395, 275))
@@ -109,6 +141,8 @@ while running:
     screen.blit(result_text,(350,520))
     screen.blit(score_text,(150,570))
     screen.blit(reset_text,(685,555))
+    screen.blit(round_text,(700,100))
+    screen.blit(status_text,(350,120))
 
     pygame.display.update()
 
